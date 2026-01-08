@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Pro - Built by Mogra</title>
+    <style>
+        :root { --bg: #000; --bg2: #1d1d1f; --text: #f5f5f7; --dim: #86868b; --accent: #2997ff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); }
+        nav { position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(20px); z-index: 1000; padding: 12px 20px; }
+        .nav-c { max-width: 1024px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 21px; font-weight: 600; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: var(--dim); text-decoration: none; font-size: 12px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--text); }
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 80px; position: relative; }
+        .hero::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(102,126,234,0.15), transparent 70%); }
+        .eyebrow { color: var(--accent); font-size: 21px; font-weight: 600; margin-bottom: 10px; animation: fadeUp 0.8s ease forwards; }
+        .hero h1 { font-size: clamp(48px, 10vw, 96px); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 20px; animation: fadeUp 0.8s ease 0.1s forwards; opacity: 0; }
+        .hero-sub { font-size: clamp(21px, 4vw, 28px); color: var(--dim); max-width: 600px; margin-bottom: 40px; animation: fadeUp 0.8s ease 0.2s forwards; opacity: 0; }
+        .cta { display: flex; gap: 20px; animation: fadeUp 0.8s ease 0.3s forwards; opacity: 0; }
+        .btn { padding: 18px 36px; border-radius: 980px; font-size: 17px; font-weight: 500; text-decoration: none; transition: 0.3s; border: none; cursor: pointer; }
+        .btn-p { background: var(--accent); color: #fff; }
+        .btn-p:hover { background: #0077ed; transform: scale(1.02); }
+        .btn-s { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+        .btn-s:hover { background: var(--accent); color: #fff; }
+        .hero-img { margin-top: 60px; width: 100%; max-width: 800px; height: 400px; background: linear-gradient(135deg, #1d1d1f, #2d2d30); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 120px; animation: fadeUp 0.8s ease 0.4s forwards; opacity: 0; box-shadow: 0 40px 80px rgba(0,0,0,0.5); }
+        .features { padding: 120px 20px; background: var(--bg2); }
+        .sec-h { text-align: center; max-width: 800px; margin: 0 auto 80px; }
+        .sec-h h2 { font-size: clamp(32px, 6vw, 56px); font-weight: 700; margin-bottom: 20px; }
+        .sec-h p { font-size: 21px; color: var(--dim); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .card { background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 40px; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 20px 40px rgba(41,151,255,0.1); }
+        .icon { font-size: 48px; margin-bottom: 20px; }
+        .card h3 { font-size: 24px; margin-bottom: 12px; }
+        .card p { color: var(--dim); font-size: 17px; }
+        .products { padding: 120px 20px; text-align: center; }
+        .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 60px auto 0; }
+        .prod { background: var(--bg2); border-radius: 20px; padding: 60px 40px; transition: 0.3s; }
+        .prod:hover { transform: scale(1.02); }
+        .prod-img { font-size: 80px; margin-bottom: 30px; }
+        .prod h3 { font-size: 28px; margin-bottom: 10px; }
+        .price { color: var(--dim); font-size: 17px; margin-bottom: 20px; }
+        .test { padding: 120px 20px; background: var(--bg2); text-align: center; }
+        .quote { font-size: clamp(24px, 4vw, 36px); font-weight: 500; max-width: 800px; margin: 0 auto 40px; }
+        .author { display: flex; align-items: center; justify-content: center; gap: 15px; }
+        .avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .author h4 { font-size: 17px; }
+        .author p { color: var(--dim); font-size: 14px; }
+        footer { padding: 60px 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .foot-col h4 { color: var(--dim); font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 20px; }
+        .foot-col ul { list-style: none; }
+        .foot-col li { margin-bottom: 12px; }
+        .foot-col a { color: var(--dim); text-decoration: none; font-size: 14px; }
+        .foot-col a:hover { color: var(--text); }
+        .foot-bot { max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .foot-bot p { color: var(--dim); font-size: 12px; }
+        .built { background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { .nav-links { display: none; } .cta { flex-direction: column; } .hero-img { height: 250px; font-size: 80px; } }
+    </style>
+</head>
+<body>
+    <nav><div class="nav-c"><div class="logo">Vision</div><ul class="nav-links"><li><a href="#features">Features</a></li><li><a href="#products">Products</a></li><li><a href="#test">Reviews</a></li></ul></div></nav>
+    <section class="hero"><span class="eyebrow">Introducing</span><h1>Vision Pro</h1><p class="hero-sub">Welcome to the era of spatial computing. An infinite canvas for apps and experiences.</p><div class="cta"><a href="#" class="btn btn-p">Pre-order Now</a><a href="#" class="btn btn-s">Learn More</a></div><div class="hero-img">🥽</div></section>
+    <section class="features" id="features"><div class="sec-h"><h2>Designed for the extraordinary.</h2><p>Breakthrough technology meets elegant design.</p></div><div class="grid"><div class="card"><div class="icon">✨</div><h3>Infinite Canvas</h3><p>Apps live in your space, not on a display. Place them anywhere.</p></div><div class="card"><div class="icon">👁️</div><h3>EyeSight</h3><p>Your eyes are revealed when someone is near.</p></div><div class="card"><div class="icon">🎯</div><h3>Precision Tracking</h3><p>Navigate by looking and tap fingers to select.</p></div><div class="card"><div class="icon">🔊</div><h3>Spatial Audio</h3><p>Audio sounds like it's coming from your surroundings.</p></div></div></section>
+    <section class="products" id="products"><div class="sec-h"><h2>Choose your Vision.</h2><p>Every model delivers the complete experience.</p></div><div class="prod-grid"><div class="prod"><div class="prod-img">🥽</div><h3>Vision Pro</h3><p class="price">From $3,499</p><a href="#" class="btn btn-p">Select</a></div><div class="prod"><div class="prod-img">🎧</div><h3>AirPods Max</h3><p class="price">From $549</p><a href="#" class="btn btn-p">Select</a></div><div class="prod"><div class="prod-img">⌚</div><h3>Watch Ultra</h3><p class="price">From $799</p><a href="#" class="btn btn-p">Select</a></div></div></section>
+    <section class="test" id="test"><p class="quote">"The most ambitious product ever made. It's a glimpse into the future of computing."</p><div class="author"><div class="avatar">👨‍💻</div><div><h4>James Chen</h4><p>Tech Reviewer</p></div></div></section>
+    <footer><div class="foot-grid"><div class="foot-col"><h4>Shop</h4><ul><li><a href="#">Vision Pro</a></li><li><a href="#">Mac</a></li><li><a href="#">iPad</a></li><li><a href="#">iPhone</a></li></ul></div><div class="foot-col"><h4>Services</h4><ul><li><a href="#">Apple Music</a></li><li><a href="#">Apple TV+</a></li><li><a href="#">iCloud</a></li></ul></div><div class="foot-col"><h4>Account</h4><ul><li><a href="#">Manage Account</a></li><li><a href="#">iCloud.com</a></li></ul></div><div class="foot-col"><h4>About</h4><ul><li><a href="#">Newsroom</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="foot-bot"><p>© 2024 Vision. All rights reserved.</p><p class="built">Built by Mogra Agent 🚀</p></div></footer>
+</body>
+</html>
